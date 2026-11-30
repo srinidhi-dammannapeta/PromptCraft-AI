@@ -1,78 +1,72 @@
 
-from utils.content_generator import client
+from utils.groq_client import generate_groq_response
 
 
 def generate_prompt_response(technique, task, example=""):
 
-    # Zero-Shot Prompting
     if technique == "Zero-Shot":
         prompt = f"""
-        Perform the following task without using examples.
+        Use the Zero-Shot Prompting technique.
 
-        Task: {task}
+        Answer the following request directly without examples.
 
-        Provide a clear and relevant response.
+        Task:
+        {task}
         """
 
-    # One-Shot Prompting
     elif technique == "One-Shot":
         prompt = f"""
-        Follow the given example to understand the expected output.
+        Use the One-Shot Prompting technique.
+
+        Follow this single example to understand the expected format
+        and style.
 
         Example:
         {example}
 
-        Now perform this task:
+        Now complete the following task:
+
         {task}
         """
 
-    # Few-Shot Prompting
     elif technique == "Few-Shot":
         prompt = f"""
-        Study the following examples and identify their pattern.
+        Use the Few-Shot Prompting technique.
+
+        Study the following example carefully and follow its pattern.
 
         Examples:
         {example}
 
-        Now perform the following task using the same pattern:
+        Now complete the following task:
+
         {task}
         """
 
-    # Role-Based Prompting
     elif technique == "Role-Based":
         prompt = f"""
-        Act as an experienced subject matter expert.
+        Act as a knowledgeable subject expert.
+
+        Provide an accurate, detailed and helpful response.
 
         Task:
         {task}
-
-        Provide an accurate, professional and useful response.
         """
 
-    # Structured Prompting
     elif technique == "Structured":
         prompt = f"""
-        Complete the following task using a structured format.
+        Answer the following task in a well-organized format.
+
+        Use suitable headings, bullet points, numbered lists
+        and examples wherever appropriate.
 
         Task:
         {task}
-
-        Organize your response using:
-        1. Introduction
-        2. Main Points
-        3. Explanation
-        4. Conclusion
-
-        Use clear headings and meaningful language.
         """
 
     else:
-        raise ValueError("Invalid prompting technique selected.")
+        raise ValueError("Invalid prompting technique.")
 
-    # Send the prompt to Gemini
-    response = client.models.generate_content(
-        model="gemini-3.6-flash",
-        contents=prompt
-    )
+    response = generate_groq_response(prompt)
 
-    return prompt, response.text
+    return prompt, response

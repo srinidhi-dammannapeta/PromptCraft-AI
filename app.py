@@ -216,7 +216,7 @@ def generator():
 
             except Exception as e:
                 print("Gemini API Error:", e)
-                error = error = "Content generation failed. Please try again."
+                error = "Content generation failed. Please try again."
 
             else:
                 save_history(
@@ -399,6 +399,7 @@ def code_generator():
     )
 
 
+
 @app.route("/chatbot", methods=["GET", "POST"])
 def chatbot():
     error = None
@@ -414,23 +415,23 @@ def chatbot():
         else:
             try:
                 reply, history = get_chatbot_response(
-                message,
-                session["conversation_history"]
-            )
+                    message,
+                    session["conversation_history"]
+                )
+
+                session["conversation_history"] = history
+                session.modified = True
+
+                # Save history only after successful generation
+                save_history(
+                    feature_name="AI Chatbot",
+                    input_text=message,
+                    output_text=reply
+                )
 
             except Exception as e:
                 print("Chatbot Error:", e)
                 error = "Unable to generate a response. Please try again."
-
-            else:
-                session["conversation_history"] = history
-                session.modified = True
-
-            save_history(
-                feature_name="AI Chatbot",
-                input_text=message,
-                output_text=reply
-            )
 
     return render_template(
         "chatbot.html",

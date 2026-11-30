@@ -40,21 +40,23 @@
             <div class="result-box">
                 <h2>Chat with PromptCraft AI</h2>
 
+                
                 <div class="chat-history">
                     {% for item in conversation_history %}
                         {% if item.role == 'user' %}
                             <div class="result-box">
                                 <strong>You:</strong>
-                                <p>{{ item.parts[0].text }}</p>
+                                <p>{{ item.content if item.content else item.parts[0].text }}</p>
                             </div>
-                        {% else %}
+                        {% elif item.role == 'assistant' or item.role == 'model' %}
                             <div class="result-box">
                                 <strong>PromptCraft AI:</strong>
-                                <p>{{ item.parts[0].text }}</p>
+                                <p>{{ item.content if item.content else item.parts[0].text }}</p>
                             </div>
                         {% endif %}
                     {% endfor %}
                 </div>
+
 
                 <form method="POST">
                     <label for="message">Enter Your Message</label>

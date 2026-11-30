@@ -1,5 +1,5 @@
 
-from utils.content_generator import client
+from utils.groq_client import generate_groq_response
 
 
 def generate_code(task, language, difficulty):
@@ -33,9 +33,6 @@ def generate_code(task, language, difficulty):
     3. Expected Output
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.6-flash",
-        contents=prompt
-    )
+    response = generate_groq_response(prompt)
 
-    return response.text
+    return response
