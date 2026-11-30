@@ -1,6 +1,5 @@
 
 import os
-import time
 
 from dotenv import load_dotenv
 from google import genai
@@ -11,12 +10,13 @@ load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    raise ValueError("Gemini API key not found. Check your .env file.")
+    raise ValueError("Gemini API key not found. Check your environment variables.")
 
-# Configure Gemini with retry support
+# Configure Gemini client with a request timeout
 client = genai.Client(
     api_key=api_key,
     http_options=types.HttpOptions(
+        timeout=45000,
         retry_options=types.HttpRetryOptions(
             attempts=2,
             initial_delay=1.0,
@@ -46,8 +46,11 @@ def generate_content(topic, content_type, tone, length):
     """
 
     response = client.models.generate_content(
-        model="gemini-3.6-flash",
+        model="gemini-4-hydrogen",
         contents=prompt
     )
+
+    if not response.text:
+        raise ValueError("Gemini returned an empty response.")
 
     return response.text
